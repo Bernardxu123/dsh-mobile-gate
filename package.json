@@ -1,0 +1,36 @@
+{
+  "name": "dsh-mobile-gate",
+  "version": "1.0.0",
+  "description": "LAN mobile gateway for DeepSeek Harness (DSH): isolated Node gateway on 0.0.0.0 reverse-proxying the DSH Web UI with first-visit approval, per-device tokens, rate limiting, and mobile layout injection. 局域网手机访问 DSH 的安全网关：本机审批、设备令牌、限流、手机端适配。",
+  "license": "MIT",
+  "type": "module",
+  "main": "lan-gate.mjs",
+  "files": [
+    "lan-gate.mjs",
+    "lib",
+    "cordis.patch.yml.example",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "lan",
+    "局域网",
+    "mobile",
+    "phone",
+    "remote-access",
+    "reverse-proxy",
+    "gateway"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bernardxu123/dsh-mobile-gate.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
