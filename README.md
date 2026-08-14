@@ -2,9 +2,26 @@
 
 > 让局域网内的手机、平板等设备**安全访问**本机 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) Web UI，并自动注入**手机端紧凑排版**。
 >
-> English: [README.en.md](README.en.md)
+> English: [README.en.md](README.en.md) · LLM 索引: [llms.txt](llms.txt) · Agent 指南: [AGENTS.md](AGENTS.md)
 
-![dsh-plugin](https://img.shields.io/badge/dsh--plugin-ready-4c8dff) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-✓-0f1115) ![license](https://img.shields.io/badge/license-MIT-green)
+![dsh-plugin](https://img.shields.io/badge/dsh--plugin-ready-4c8dff) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-✓-0f1115) ![license](https://img.shields.io/badge/license-MIT-green) ![install](https://img.shields.io/badge/dsh%20plugin%20add-✓-22c55e)
+
+**关键词 / Keywords**: `dsh-plugin` · `deepseek-harness-plugin` · 局域网 · LAN · 手机访问 · mobile · 反向代理 · reverse-proxy · 远程访问 · remote-access · 审批 · approval · 网关 · gateway
+
+---
+
+## 📑 目录
+
+- [✨ 特性](#-特性)
+- [🏗️ 工作原理](#️-工作原理)
+- [🚀 快速开始](#-快速开始)
+- [⚙️ 配置](#️-配置)
+- [🧑💻 管理 API](#-管理-api)
+- [🧱 手机端布局优化](#-手机端布局优化已内置)
+- [❓ 常见问题](#-常见问题)
+- [⚠️ 安全须知](#️-安全须知)
+- [📦 项目结构](#-项目结构)
+- [🙏 致谢](#-致谢)
 
 ---
 
@@ -18,7 +35,7 @@
 | 🛡️ **每 IP 限流** | 默认每分钟 120 次请求，超限返回 429，防止滥用 |
 | 🏠 **本机免审批** | 回环地址与本机 LAN IP 直接放行，电脑端体验不变 |
 | 🚀 **零侵入主服务** | 独立子进程网关，**不动 DSH 主服务**——webserver 仍只监听 127.0.0.1，`/api` 信任栅栏不受影响；网关挂掉也不影响 DSH |
-| 🧹 **即插即用 / 可卸载** | cordis.patch.yml 挂载即可用；移除挂载或停用插件，网关随之终止 |
+| 🧹 **即插即用 / 可卸载** | `dsh plugin add` 安装、cordis.patch.yml 挂载、或动态插件，三种方式；移除即终止 |
 
 ## 🏗️ 工作原理
 
@@ -37,6 +54,15 @@
 - DSH 主 webserver 仍只监听 `127.0.0.1`，不暴露到局域网（官方 CLI 有意禁止 `--host 0.0.0.0`，因为 `/api` 无认证层）。**只有经本网关批准、持有令牌的设备才能到达 DSH。**
 
 ## 🚀 快速开始
+
+### 方式零：`dsh plugin add`（标准安装，官方插件生态）
+
+```bash
+# 本地目录安装（先在仓库所在目录执行）
+dsh plugin --profile web add ./dsh-mobile-gate
+```
+
+> 本仓库声明了 `dsh.bundle` manifest，安装后自动激活配置层，无需手写 patch。
 
 ### 方式一：静态挂载（推荐，重启后常驻）
 
@@ -135,9 +161,12 @@ dsh-mobile-gate/
 ├── lan-gate.mjs              # Cordis 插件入口（subprocess 拉起网关，管理生命周期）
 ├── lib/
 │   └── lan-gate-server.cjs   # 独立网关服务器（零依赖，单文件 ~30KB）
-├── cordis.patch.yml.example  # 挂载示例
-├── package.json
-├── README.md / README.en.md
+├── cordis.patch.yml          # dsh.bundle 配置层（dsh plugin add 安装用）
+├── cordis.patch.yml.example  # 静态挂载示例
+├── AGENTS.md                 # AI agent 仓库指南
+├── llms.txt / llms-full.txt  # LLM 文档索引 / 全文
+├── package.json              # npm 元数据 + dsh.bundle manifest
+├── README.md / README.en.md  # 双语文档
 └── LICENSE
 ```
 

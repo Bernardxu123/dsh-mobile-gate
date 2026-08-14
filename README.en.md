@@ -2,9 +2,26 @@
 
 > Let phones and tablets on your LAN **safely access** your local [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) Web UI, with **mobile-friendly layout** injected automatically.
 >
-> 中文文档: [README.md](README.md)
+> 中文文档: [README.md](README.md) · LLM index: [llms.txt](llms.txt) · Agent guide: [AGENTS.md](AGENTS.md)
 
-![dsh-plugin](https://img.shields.io/badge/dsh--plugin-ready-4c8dff) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-✓-0f1115) ![license](https://img.shields.io/badge/license-MIT-green)
+![dsh-plugin](https://img.shields.io/badge/dsh--plugin-ready-4c8dff) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-✓-0f1115) ![license](https://img.shields.io/badge/license-MIT-green) ![install](https://img.shields.io/badge/dsh%20plugin%20add-✓-22c55e)
+
+**Keywords**: `dsh-plugin` · `deepseek-harness-plugin` · LAN · 局域网 · mobile · phone · reverse-proxy · remote-access · approval · gateway
+
+---
+
+## 📑 Table of Contents
+
+- [✨ Features](#-features)
+- [🏗️ How it works](#️-how-it-works)
+- [🚀 Quick start](#-quick-start)
+- [⚙️ Configuration](#️-configuration)
+- [🧑💻 Admin API](#-admin-api-local-only)
+- [🧱 Mobile layout tweaks](#-mobile-layout-tweaks-built-in)
+- [❓ FAQ](#-faq)
+- [⚠️ Security notes](#️-security-notes)
+- [📦 Project structure](#-project-structure)
+- [🙏 Credits](#-credits)
 
 ---
 
@@ -18,7 +35,7 @@
 | 🛡️ **Per-IP rate limiting** | Default 120 req/min per IP, 429 beyond that |
 | 🏠 **Loopback bypass** | Loopback and the machine's own LAN IPs pass through directly — desktop experience unchanged |
 | 🚀 **Zero intrusion into the host** | Isolated child-process gateway. DSH's own webserver stays on 127.0.0.1 and the `/api` trust fence is untouched; a gateway crash cannot take DSH down |
-| 🧹 **Plug & play / removable** | Mount via `cordis.patch.yml`, or run as a dynamic plugin; unmounting/stopping terminates the gateway |
+| 🧹 **Plug & play / removable** | Install via `dsh plugin add`, mount via `cordis.patch.yml`, or run as a dynamic plugin; unmounting/stopping terminates the gateway |
 
 ## 🏗️ How it works
 
@@ -37,6 +54,15 @@ PC http://127.0.0.1:3088/lan-gate/admin → admin page (approve / deny / revoke 
 - DSH's webserver still binds only `127.0.0.1` (the official CLI intentionally rejects `--host 0.0.0.0` because `/api` has no auth layer). **Only approved, token-holding devices reach DSH.**
 
 ## 🚀 Quick start
+
+### Option 0: `dsh plugin add` (standard install, official plugin ecosystem)
+
+```bash
+# Install from a local checkout (run in the directory containing this repo)
+dsh plugin --profile web add ./dsh-mobile-gate
+```
+
+> This repo declares a `dsh.bundle` manifest, so the config layer activates automatically after install — no manual patch needed.
 
 ### Option A: static mount (recommended, persists across restarts)
 
@@ -133,9 +159,12 @@ dsh-mobile-gate/
 ├── lan-gate.mjs              # Cordis plugin entry (spawns the gateway via subprocess)
 ├── lib/
 │   └── lan-gate-server.cjs   # Standalone gateway server (zero-dependency, single file ~30KB)
-├── cordis.patch.yml.example  # Mount example
-├── package.json
-├── README.md / README.en.md
+├── cordis.patch.yml          # dsh.bundle config layer (for `dsh plugin add`)
+├── cordis.patch.yml.example  # Static mount example
+├── AGENTS.md                 # AI agent repository guide
+├── llms.txt / llms-full.txt  # LLM doc index / full text
+├── package.json              # npm metadata + dsh.bundle manifest
+├── README.md / README.en.md  # Bilingual docs
 └── LICENSE
 ```
 
